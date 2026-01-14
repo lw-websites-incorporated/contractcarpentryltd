@@ -47,7 +47,7 @@ export default function CarpentryAbout() {
 
             {/* Learn More Link */}
             <Link
-              href="/about"
+              href="/#about"
               className="inline-flex items-center gap-2 text-[#5C4033] hover:text-[#4A3429] font-semibold transition-colors"
             >
               Learn More About Us

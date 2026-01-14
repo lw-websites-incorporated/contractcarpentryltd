@@ -1,28 +1,10 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
-import {
-  Home,
-  ArrowRight,
-  Sofa,
-  Hammer,
-  Wrench,
-  Ruler,
-  Building2,
-  Paintbrush
-} from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { siteConfig } from '@/config/siteConfig';
-
-const iconMap = {
-  home: Home,
-  sofa: Sofa,
-  hammer: Hammer,
-  wrench: Wrench,
-  ruler: Ruler,
-  building: Building2,
-  paintbrush: Paintbrush,
-};
 
 export default function Services({ limit, showViewAll = true, showCTA = true }) {
   const [isVisible, setIsVisible] = useState(false);
@@ -45,117 +27,81 @@ export default function Services({ limit, showViewAll = true, showCTA = true }) 
     return () => observer.disconnect();
   }, []);
 
-  const services = limit ? siteConfig.services.items.slice(0, limit) : siteConfig.services.items;
-  const primaryServices = services.slice(0, 4);
-  const secondaryServices = services.slice(4);
+  const services = siteConfig.servicesPage.mainServices;
+  const rows = [
+    services.slice(0, 2),
+    services.slice(2, 5),
+    services.slice(5, 7),
+  ];
 
   return (
-    <section ref={sectionRef} className="section-padding bg-[#D6D9DE]">
+    <section id="services" ref={sectionRef} className="section-padding bg-[#D6D9DE]">
       <div className="container-custom">
         {/* Header */}
         <div className={`text-center mb-12 transition-all duration-700 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
           <div className="accent-line-center mb-6" />
           <h2 className="text-3xl md:text-4xl font-playfair font-bold text-[#1A1D21] mb-4">
-            {siteConfig.services.heading}
+            {siteConfig.servicesPage.heading}
           </h2>
-          {siteConfig.services.subheading && (
+          {siteConfig.servicesPage.intro && (
             <p className="text-[#5C6670] max-w-2xl mx-auto">
-              {siteConfig.services.subheading}
+              {siteConfig.servicesPage.intro}
             </p>
           )}
         </div>
 
         {/* Service Cards */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-0">
-          {primaryServices.map((service, index) => {
-            const Icon = iconMap[service.icon] || Home;
+        <div className="space-y-8">
+          {rows.map((row, rowIndex) => {
+            const offset = rowIndex === 0 ? 0 : rowIndex === 1 ? 2 : 5;
             return (
               <div
-                key={service.title}
-                className={`bg-white p-6 border border-[#D6D9DE] shadow-sm hover:shadow-lg transition-shadow duration-200 ${
-                  isVisible
-                    ? 'opacity-100 translate-y-0'
-                    : 'opacity-0 translate-y-10'
-                }`}
-                style={{
-                  transitionProperty: 'box-shadow, opacity, transform',
-                  transitionDuration: isVisible ? '200ms, 700ms, 700ms' : '700ms',
-                  transitionDelay: isVisible ? '0ms' : `${index * 100}ms`
-                }}
+                key={`row-${rowIndex}`}
+                className="flex flex-col md:flex-row md:justify-center md:items-stretch gap-8"
               >
-                {/* Icon */}
-                <div className="w-14 h-14 bg-[#F2F4F7] rounded-lg flex items-center justify-center mb-4">
-                  <Icon className="w-7 h-7 text-[#1D2B3A]" />
-                </div>
+                {row.map((service, index) => (
+                  <div
+                    key={service.title}
+                    className={`service-card group bg-white rounded-lg overflow-hidden shadow-lg transition-all duration-700 card-hover flex flex-col h-full w-full md:w-[320px] lg:w-[360px] ${
+                      isVisible
+                        ? 'opacity-100 translate-y-0'
+                        : 'opacity-0 translate-y-10'
+                    }`}
+                    style={{ transitionDelay: `${(offset + index) * 100}ms` }}
+                  >
+                    {/* Image */}
+                    <div className="relative h-52 overflow-hidden">
+                      <Image
+                        src={service.image}
+                        alt={service.title}
+                        fill
+                        className="object-cover transition-transform duration-500 group-hover:scale-110"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-[#1A1D21]/60 to-transparent" />
+                      <h3 className="absolute bottom-4 left-4 right-4 text-xl font-playfair font-bold text-white">
+                        {service.title}
+                      </h3>
+                    </div>
 
-                {/* Title */}
-                <h3 className="text-xl font-playfair font-bold text-[#1A1D21] mb-3">
-                  {service.title}
-                </h3>
-
-                {/* Description */}
-                <p className="text-[#5C6670] text-sm leading-relaxed mb-4">
-                  {service.description}
-                </p>
-
-                {/* Link */}
-                <Link
-                  href="/services"
-                  className="inline-flex items-center text-[#1D2B3A] font-medium text-sm hover:gap-3 transition-all duration-300 gap-2"
-                >
-                  Learn More
-                  <ArrowRight className="w-4 h-4" />
-                </Link>
+                    {/* Content */}
+                    <div className="p-6 flex flex-col flex-1">
+                      <p className="service-card-description text-[#5C6670] text-sm mb-4">
+                        {service.description}
+                      </p>
+                      <Link
+                        href="/contact"
+                        className="mt-auto inline-flex items-center text-[#1D2B3A] font-medium text-sm hover:gap-3 transition-all duration-300 gap-2"
+                      >
+                        Enquire Now
+                        <ArrowRight className="w-4 h-4" />
+                      </Link>
+                    </div>
+                  </div>
+                ))}
               </div>
             );
           })}
         </div>
-        {secondaryServices.length > 0 && (
-          <div className="mt-0 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-0 max-w-5xl mx-auto">
-            {secondaryServices.map((service, index) => {
-              const Icon = iconMap[service.icon] || Home;
-              return (
-                <div
-                  key={service.title}
-                  className={`bg-white p-6 border border-[#D6D9DE] shadow-sm hover:shadow-lg transition-shadow duration-200 ${
-                    isVisible
-                      ? 'opacity-100 translate-y-0'
-                      : 'opacity-0 translate-y-10'
-                  }`}
-                  style={{
-                    transitionProperty: 'box-shadow, opacity, transform',
-                    transitionDuration: isVisible ? '200ms, 700ms, 700ms' : '700ms',
-                    transitionDelay: isVisible ? '0ms' : `${(index + primaryServices.length) * 100}ms`
-                  }}
-                >
-                  {/* Icon */}
-                  <div className="w-14 h-14 bg-[#F2F4F7] rounded-lg flex items-center justify-center mb-4">
-                    <Icon className="w-7 h-7 text-[#1D2B3A]" />
-                  </div>
-
-                  {/* Title */}
-                  <h3 className="text-xl font-playfair font-bold text-[#1A1D21] mb-3">
-                    {service.title}
-                  </h3>
-
-                  {/* Description */}
-                  <p className="text-[#5C6670] text-sm leading-relaxed mb-4">
-                    {service.description}
-                  </p>
-
-                  {/* Link */}
-                  <Link
-                    href="/services"
-                    className="inline-flex items-center text-[#1D2B3A] font-medium text-sm hover:gap-3 transition-all duration-300 gap-2"
-                  >
-                    Learn More
-                    <ArrowRight className="w-4 h-4" />
-                  </Link>
-                </div>
-              );
-            })}
-          </div>
-        )}
 
         {/* CTA Button */}
         {showCTA && (

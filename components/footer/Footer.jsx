@@ -6,6 +6,7 @@ import { siteConfig } from '@/config/siteConfig';
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
+  const locations = siteConfig.footer.locations || [];
 
   return (
     <footer className="bg-[#1A1D21] text-white">
@@ -48,7 +49,7 @@ export default function Footer() {
               />
             </Link>
             <p className="text-white/70 text-sm leading-relaxed mb-6">
-              Bespoke carpentry services for residential and commercial clients across North West London and the Chilterns.
+              Carpentry and building services based in High Wycombe, covering London and the Home Counties.
             </p>
             <div className="accent-line" />
           </div>
@@ -71,24 +72,26 @@ export default function Footer() {
           </div>
 
           {/* Locations */}
-          <div>
-            <h4 className="text-lg font-semibold mb-4">Our Locations</h4>
-            <div className="space-y-6">
-              {siteConfig.footer.locations?.map((location) => (
-                <div key={location.name} className="text-sm">
-                  <h5 className="font-semibold text-[#1D2B3A] mb-1">{location.name}</h5>
-                  <p className="text-white/70">{location.address}</p>
-                  <p className="text-white/70">{location.city}</p>
-                  <a
-                    href={`tel:${location.phone.replace(/\s/g, '')}`}
-                    className="text-white/70 hover:text-[#1D2B3A] transition-colors duration-300"
-                  >
-                    {location.phone}
-                  </a>
-                </div>
-              ))}
+          {locations.length > 0 && (
+            <div>
+              <h4 className="text-lg font-semibold mb-4">Our Locations</h4>
+              <div className="space-y-6">
+                {locations.map((location) => (
+                  <div key={location.name} className="text-sm">
+                    <h5 className="font-semibold text-[#1D2B3A] mb-1">{location.name}</h5>
+                    <p className="text-white/70">{location.address}</p>
+                    <p className="text-white/70">{location.city}</p>
+                    <a
+                      href={`tel:${location.phone.replace(/\s/g, '')}`}
+                      className="text-white/70 hover:text-[#1D2B3A] transition-colors duration-300"
+                    >
+                      {location.phone}
+                    </a>
+                  </div>
+                ))}
+              </div>
             </div>
-          </div>
+          )}
 
           {/* Contact Info */}
           <div>

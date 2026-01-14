@@ -33,8 +33,8 @@ export default function PortfolioPage() {
       <PageHero
         title={siteConfig.portfolio.heading}
         subtitle={siteConfig.portfolio.intro}
-        image="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?q=80&w=2340&auto=format&fit=crop"
-        imageAlt="Custom carpentry portfolio"
+        image={siteConfig.hero.image}
+        imageAlt="Project gallery"
       />
 
       {/* Portfolio Categories */}

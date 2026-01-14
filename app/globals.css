@@ -148,3 +148,17 @@ html {
 .img-hover-zoom:hover img {
   @apply scale-110;
 }
+
+/* Clamp service card descriptions to keep card heights consistent */
+.service-card-description {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  line-height: 1.6;
+  min-height: 4.8em;
+}
+
+.service-card {
+  height: 350px;
+}

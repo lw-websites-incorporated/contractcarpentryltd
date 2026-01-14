@@ -27,13 +27,16 @@ export default function ContactPage() {
     return () => observer.disconnect();
   }, []);
 
+  const locations = siteConfig.contact.locations || [];
+  const hours = siteConfig.contact.hours || [];
+
   return (
     <>
       <PageHero
         title={siteConfig.contact.heading}
         subtitle={siteConfig.contact.subheading}
-        image="https://images.unsplash.com/photo-1504148455328-c376907d081c?q=80&w=2340&auto=format&fit=crop"
-        imageAlt="Contact Custom Carpentry"
+        image={siteConfig.hero.image}
+        imageAlt="Contact Contract Carpentry & Building Services"
       />
 
       {/* Contact Content */}
@@ -83,49 +86,53 @@ export default function ContactPage() {
               </div>
 
               {/* Locations */}
-              <div className="mb-8">
-                <h3 className="text-xl font-playfair font-bold text-[#1A1D21] mb-4">
-                  Our Locations
-                </h3>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                  {siteConfig.contact.locations.map((location) => (
-                    <div key={location.name} className="bg-[#D6D9DE] rounded-lg p-5">
-                      <div className="flex items-start gap-3">
-                        <MapPin className="w-5 h-5 text-[#1D2B3A] flex-shrink-0 mt-1" />
-                        <div>
-                          <h4 className="font-semibold text-[#1D2B3A] mb-1">{location.name}</h4>
-                          <p className="text-sm text-[#5C6670]">{location.address}</p>
-                          <p className="text-sm text-[#5C6670]">{location.city}</p>
-                          <a
-                            href={`tel:${location.phone.replace(/\s/g, '')}`}
-                            className="text-sm font-medium text-[#1A1D21] hover:text-[#1D2B3A] transition-colors mt-2 inline-block"
-                          >
-                            {location.phone}
-                          </a>
+              {locations.length > 0 && (
+                <div className="mb-8">
+                  <h3 className="text-xl font-playfair font-bold text-[#1A1D21] mb-4">
+                    Our Locations
+                  </h3>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    {locations.map((location) => (
+                      <div key={location.name} className="bg-[#D6D9DE] rounded-lg p-5">
+                        <div className="flex items-start gap-3">
+                          <MapPin className="w-5 h-5 text-[#1D2B3A] flex-shrink-0 mt-1" />
+                          <div>
+                            <h4 className="font-semibold text-[#1D2B3A] mb-1">{location.name}</h4>
+                            <p className="text-sm text-[#5C6670]">{location.address}</p>
+                            <p className="text-sm text-[#5C6670]">{location.city}</p>
+                            <a
+                              href={`tel:${location.phone.replace(/\s/g, '')}`}
+                              className="text-sm font-medium text-[#1A1D21] hover:text-[#1D2B3A] transition-colors mt-2 inline-block"
+                            >
+                              {location.phone}
+                            </a>
+                          </div>
                         </div>
                       </div>
-                    </div>
-                  ))}
+                    ))}
+                  </div>
                 </div>
-              </div>
+              )}
 
               {/* Opening Hours */}
-              <div className="bg-[#F2F4F7] rounded-lg p-6">
-                <div className="flex items-center gap-3 mb-4">
-                  <Clock className="w-5 h-5 text-[#1D2B3A]" />
-                  <h3 className="text-xl font-playfair font-bold text-[#1A1D21]">
-                    Opening Hours
-                  </h3>
+              {hours.length > 0 && (
+                <div className="bg-[#F2F4F7] rounded-lg p-6">
+                  <div className="flex items-center gap-3 mb-4">
+                    <Clock className="w-5 h-5 text-[#1D2B3A]" />
+                    <h3 className="text-xl font-playfair font-bold text-[#1A1D21]">
+                      Opening Hours
+                    </h3>
+                  </div>
+                  <ul className="space-y-3">
+                    {hours.map((item, index) => (
+                      <li key={index} className="flex justify-between text-sm">
+                        <span className="text-[#5C6670]">{item.day}</span>
+                        <span className="font-medium text-[#1A1D21]">{item.time}</span>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
-                <ul className="space-y-3">
-                  {siteConfig.contact.hours.map((item, index) => (
-                    <li key={index} className="flex justify-between text-sm">
-                      <span className="text-[#5C6670]">{item.day}</span>
-                      <span className="font-medium text-[#1A1D21]">{item.time}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
+              )}
             </div>
 
             {/* Contact Form */}

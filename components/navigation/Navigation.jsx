@@ -38,9 +38,9 @@ export default function Navigation() {
               <Image
                 src={siteConfig.logo.src}
                 alt={siteConfig.logo.alt}
-                width={180}
-                height={50}
-                className="h-10 sm:h-12 w-auto"
+                width={240}
+                height={70}
+                className="h-12 sm:h-14 w-auto"
                 priority
               />
             </Link>

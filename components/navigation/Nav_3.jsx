@@ -24,7 +24,7 @@ export default function AdvancedNavBar() {
 
   const navLinks = [
     { href: '/product', label: 'Product' },
-    { href: '/services', label: 'Our services' },
+    { href: '/#services', label: 'Our services' },
     { href: '/integrations', label: 'Integrations' },
   ];
 
@@ -94,9 +94,9 @@ export default function AdvancedNavBar() {
           ))}
 
           <Link
-            href="/about"
+            href="/#about"
             className={`hover:text-black transition ${
-              pathname === '/about' ? 'text-black font-semibold' : ''
+              pathname === '/#about' ? 'text-black font-semibold' : ''
             }`}
           >
             About us
@@ -127,7 +127,7 @@ export default function AdvancedNavBar() {
       {/* Mobile Menu */}
       {mobileMenuOpen && (
         <div className="md:hidden bg-white border-t border-gray-200 shadow-sm px-6 py-4 space-y-4">
-          {[...navLinks, { href: '/about', label: 'About us' }].map(({ href, label }) => (
+          {[...navLinks, { href: '/#about', label: 'About us' }].map(({ href, label }) => (
             <Link
               key={href}
               href={href}

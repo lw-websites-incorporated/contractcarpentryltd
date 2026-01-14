@@ -4,7 +4,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { Quote, Star } from 'lucide-react';
 import { siteConfig } from '@/config/siteConfig';
 
-export default function Testimonials({ showHeading = true, limit }) {
+export default function Testimonials({ showHeading = true, limit, className = '' }) {
   const [isVisible, setIsVisible] = useState(false);
   const sectionRef = useRef(null);
 
@@ -38,8 +38,12 @@ export default function Testimonials({ showHeading = true, limit }) {
     ? shuffledTestimonials.slice(0, limit)
     : shuffledTestimonials;
 
+  if (testimonials.length === 0) {
+    return null;
+  }
+
   return (
-    <section ref={sectionRef} className="section-padding bg-[#D6D9DE]">
+    <section id="reviews" ref={sectionRef} className={`section-padding bg-[#D6D9DE] ${className}`}>
       <div className="container-custom">
         {/* Header */}
         {showHeading && (
